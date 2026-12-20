@@ -68,11 +68,19 @@
             </li>
             <li>
               <span class="policy-list-title">iCloud Synchronization (Apple Private Cloud):</span>
-              If you enable iCloud sync, your vocabulary library is securely synchronized across your own Apple devices using Apple's CloudKit infrastructure. This data is stored in your private iCloud container protected by your Apple ID, and we have no access to it.
+              When iCloud is enabled on your device, your vocabulary library is automatically synchronized across your Apple devices using Apple's CloudKit infrastructure. This data is stored in your private iCloud container protected by your Apple Account, and we have no access to it.
             </li>
             <li>
-              <span class="policy-list-title">Generative AI Linguistic Analysis & Audio Synthesis:</span>
-              To provide definitions, etymology, core images, grammatical breakdowns, contextual examples, and high-quality voice audio, the App transmits the text of the word you look up to our secure proxy server, which interacts with Google Gemini API and Google Cloud Text-to-Speech API. This query contains only the requested vocabulary word and necessary generation parameters. No personal identifiers or profiling data are associated with these requests.
+              <span class="policy-list-title">Generative AI Linguistic Analysis &amp; Audio Synthesis (Search History &amp; Other User Content):</span>
+              To provide definitions, etymology, core images, grammatical breakdowns, contextual examples, voice audio, and Personalized AI English Radio, the App transmits requested words/phrases (and, when generating a radio episode, selected study words) to our secure proxy server, which interacts with Google Gemini API and Google Cloud Text-to-Speech API. Generated dictionary and audio responses may be stored in shared, non-user-specific caches to improve speed and reliability. These requests are not linked to your identity.
+            </li>
+            <li>
+              <span class="policy-list-title">Anonymous Device Identifier, Security &amp; Rate Limiting (Device ID):</span>
+              To enforce fair daily usage quotas and prevent abuse, requests to our proxy server include an anonymous, randomly generated device ID (stored in your device Keychain), Apple App Attest verification data (key ID, public key, attestation/assertion), and standard network metadata (such as IP address used solely for temporary rate limiting). None of this data is linked to your name, email, or Apple Account, and it is never used for tracking.
+            </li>
+            <li>
+              <span class="policy-list-title">Anonymous Aggregated Usage (Product Interaction):</span>
+              Our proxy server records anonymous, aggregated counts—such as audio/entry playback counts on shared caches and anonymized word popularity signals for daily discovery features—with no user identifier attached.
             </li>
           </ul>
         </section>
@@ -97,20 +105,25 @@
               <span class="policy-list-title">Apple CloudKit / iCloud</span>
               Purpose: Optional multi-device synchronization within your personal Apple account.
             </li>
+            <li>
+              <span class="policy-list-title">Cloudflare, Inc. (Cloudflare Workers &amp; D1)</span>
+              Purpose: Secure API proxy, App Attest verification, anonymous rate limiting, and shared, non-personal caching of AI dictionary and audio responses.<br>
+              Privacy Policy: <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener" class="policy-link">https://www.cloudflare.com/privacypolicy/</a>
+            </li>
           </ul>
         </section>
 
         <section class="policy-section">
           <h2>3. Data Backup and Export</h2>
           <p>
-            The App provides a built-in feature that allows you to export your entire vocabulary library as an encrypted JSON file at any time. The safeguarding and management of exported files remain the user's sole responsibility. We assume no liability for the loss, leakage, or misplacement of files once exported from the App.
+            On-device automatic backup snapshots are encrypted with AES-GCM. In addition, the App lets you manually export your vocabulary library as an integrity-verified JSON file (protected with a SHA-256 checksum and HMAC-SHA256 signature to detect tampering and account mismatch). Because manually exported files contain readable JSON rather than encrypted ciphertext, safeguarding and managing exported files remains your sole responsibility. We assume no liability for the loss, leakage, or misplacement of files once exported from the App.
           </p>
         </section>
 
         <section class="policy-section">
           <h2>4. Analytics and Crash Reports</h2>
           <p>
-            The App does not integrate third-party tracking SDKs or advertising frameworks. We may receive anonymous, aggregated crash reports and basic engagement statistics provided automatically by Apple through App Store Connect, only if you have opted in to share diagnostic data with app developers in your iOS Settings. This information is used exclusively to improve app stability and fix bugs.
+            The App does not integrate third-party tracking SDKs or advertising frameworks. Beyond anonymous, aggregated playback counts on our shared cache (used to improve caching and content reliability without identifying any user), we only receive anonymous, aggregated crash reports and basic diagnostics provided by Apple through App Store Connect if you have opted in via iOS Settings.
           </p>
         </section>
 
@@ -149,7 +162,7 @@
 
         <footer class="policy-meta">
           Effective Date: August 2, 2026<br>
-          Last Updated: October 6, 2026
+          Last Updated: December 20, 2026
         </footer>
       </article>
     </div>
