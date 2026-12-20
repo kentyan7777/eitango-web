@@ -829,6 +829,153 @@ a {
   line-height: 1.5;
 }
 
+/* Plan Section */
+.pricing {
+  padding: 4rem 0 5rem;
+}
+
+.plan-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.plan-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.plan-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(6, 182, 212, 0.4);
+}
+
+.plan-card-pro {
+  background: linear-gradient(145deg, rgba(124, 58, 237, 0.16) 0%, rgba(15, 23, 42, 0.85) 65%);
+  border: 1px solid rgba(139, 92, 246, 0.45);
+  box-shadow: 0 20px 45px -15px rgba(124, 58, 237, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.plan-card-pro:hover {
+  border-color: rgba(167, 139, 250, 0.7);
+}
+
+.plan-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.plan-name {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-main);
+  letter-spacing: -0.2px;
+}
+
+.plan-name-pro {
+  color: #ffd700;
+}
+
+.plan-price-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent-cyan);
+  background: rgba(6, 182, 212, 0.12);
+  border: 1px solid rgba(6, 182, 212, 0.3);
+}
+
+.plan-price-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
+.plan-price {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.plan-trial {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #93c5fd;
+  background: rgba(59, 130, 246, 0.16);
+  border: 1px solid rgba(96, 165, 250, 0.35);
+}
+
+.plan-features {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.plan-features li {
+  position: relative;
+  padding-left: 1.5rem;
+  font-size: 0.975rem;
+  font-weight: 500;
+  color: var(--text-main);
+  line-height: 1.6;
+}
+
+.plan-features li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-weight: 800;
+  color: var(--accent-cyan);
+}
+
+.plan-card-pro .plan-features li::before {
+  color: #a78bfa;
+}
+
+.plan-notes {
+  list-style: none;
+  padding: 1.25rem 1.5rem;
+  margin: 1.5rem 0 0;
+  background: rgba(15, 23, 42, 0.5);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.plan-notes li {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
 /* Closing CTA */
 .closing-cta {
   padding: 4rem 0 6rem;
@@ -984,8 +1131,17 @@ a {
     font-size: 1.75rem;
   }
 
-  .features-grid {
+  .features-grid,
+  .plan-grid {
     grid-template-columns: 1fr;
+  }
+
+  .plan-card {
+    padding: 1.5rem;
+  }
+
+  .plan-notes {
+    padding: 1rem 1.25rem;
   }
 
   /* スマホでは画像をタップ不要で最初からカード末尾に常時表示する */
