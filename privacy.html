@@ -54,19 +54,23 @@
         <section class="policy-section">
           <h2>1. 収集する情報と利用目的</h2>
           <p>
-            本アプリはユーザーのプライバシーを尊重し、個人を特定できる情報（氏名、住所、電話番号、メールアドレスなど）を、当方が直接収集・保存・販売することはありません。
-          </p>
-          <p>
-            本アプリ内で入力・生成されたデータは、以下の目的で利用されます。
+            本アプリはユーザーのプライバシーを尊重し、氏名・住所・電話番号・メールアドレスなど個人を特定できる情報を、当方が直接収集・保存・販売することはありません。<br>
+            本アプリでは以下のデータを取り扱います。
           </p>
           <ul class="policy-list">
             <li>
-              <span class="policy-list-title">単語帳データと学習履歴:</span>
-              ユーザーが登録した英単語、意味、メモ、および学習の進捗（スプリント記録など）等は、すべてユーザーの端末内（ローカルストレージ）にのみ保存されます。当方のサーバーにこれらのデータが送信・収集されることはありません。
+              <span class="policy-list-title">単語帳データと学習履歴（端末内およびプライベートiCloud）：</span>
+              登録した英単語、意味、メモ、画像・音声メモ、学習進捗等は、ユーザーの端末内（SwiftData）およびユーザーご自身のプライベートiCloud（Apple CloudKit）にのみ保存・同期されます。当方のサーバーにこれらの全量データが保存されることはありません。
             </li>
             <li>
-              <span class="policy-list-title">AI機能（文章生成・音声生成）の利用:</span>
-              本アプリは、単語の詳細（語源、例文、ニュアンス）や音声データ等を動的に生成するため、ユーザーが検索または登録した「単語」のテキストデータを、当方が管理する中継サーバー（プロキシ）を経由して Google の提供する API（Gemini API およびGoogle Cloud Text-to-Speech API）に送信します。この送信データはAIによるテキスト・音声生成の目的にのみ使用され、当方が特定のユーザーを識別するデータとして監視・蓄積することはありません。
+              <span class="policy-list-title">AI機能・音声生成等のために中継サーバーへ送信されるデータ（Other User Content）：</span>
+              単語の詳細生成、例文の文法解析、AI対談ラジオ台本作成、音声合成のため、検索した単語、文法解析対象の英文、AIラジオ生成用の苦手単語リスト、およびユーザーが任意で投稿するセレンディピティ候補語を、当方の管理する中継サーバー（Cloudflare Workers）を経由して Google の API（Gemini API / Google Cloud Text-to-Speech API）に送信します。<br>
+              なお、セレンディピティ候補語は送信前後で安全性フィルタリングを実施します。
+            </li>
+            <li>
+              <span class="policy-list-title">不正利用防止・レート制限のための識別子と利用回数（Device ID / Product Interaction）：</span>
+              レート制限および不正利用防止のため、ランダムに生成された匿名UUID（Keychain保存の X-Device-Id）、Apple App Attest の keyId、ならびに単語の再生回数や日次API利用回数を処理します。これらはいずれもユーザー個人と紐づけられず（Not Linked）、トラッキングには使用されません（No Tracking）。<br>
+              サーバーログではクライアントIPアドレスをマスクし、スタックトレースや検索した生の英単語は記録しません。
             </li>
           </ul>
         </section>
@@ -79,13 +83,19 @@
           <ul class="policy-list">
             <li>
               <span class="policy-list-title">Gemini API / Google Cloud Text-to-Speech API</span>
-              データの利用目的：単語情報の生成、および音声データの生成<br>
-              プライバシーポリシー: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" class="policy-link">https://policies.google.com/privacy</a>
+              利用目的：単語解説・文法解析・ラジオ台本の生成、および音声データの生成<br>
+              プライバシーポリシー：<a href="https://policies.google.com/privacy" target="_blank" rel="noopener" class="policy-link">https://policies.google.com/privacy</a>
             </li>
             <li>
-              <span class="policy-list-title">Apple (StoreKit)</span>
-              データの利用目的：アプリ内課金（My Dictionary Pro等のサブスクリプション）の決済処理<br>
-              （※決済処理はすべてAppleが提供するシステムで行われ、当方がユーザーのクレジットカード情報等を直接取得することはありません）
+              <span class="policy-list-title">Cloudflare（Workers）</span>
+              利用目的：APIキー保護、レート制限、リクエスト中継・不正防止<br>
+              プライバシーポリシー：<a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener" class="policy-link">https://www.cloudflare.com/privacypolicy/</a>
+            </li>
+            <li>
+              <span class="policy-list-title">Apple（iCloud / CloudKit・StoreKit・App Attest）</span>
+              利用目的：プライベートiCloud同期、アプリ内課金の決済処理、端末の正当性検証<br>
+              （※決済情報はすべてAppleが管理し、当方がクレジットカード情報等を取得することはありません）<br>
+              プライバシーポリシー：<a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener" class="policy-link">https://www.apple.com/legal/privacy/</a>
             </li>
           </ul>
         </section>
@@ -93,7 +103,7 @@
         <section class="policy-section">
           <h2>3. データのバックアップとエクスポート</h2>
           <p>
-            本アプリは、ユーザー自身がアプリ内のデータをJSON形式でファイルとしてエクスポート（バックアップ）する機能を提供しています。エクスポートされたファイルの管理・保管はユーザー自身の責任で行われるものとし、エクスポート後のデータの紛失や漏洩について、当方は一切の責任を負いません。
+            本アプリは、アプリ内のデータをローカルに自動バックアップ（AES-256-GCM暗号化）およびファイルとしてエクスポートする機能を提供しています。エクスポートされたファイルの管理・保管はユーザー自身の責任で行われるものとし、エクスポート後の紛失や漏洩について、当方は責任を負いません。
           </p>
         </section>
 
