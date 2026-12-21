@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RSS to AI: Feed Reader — Support & Skill Templates</title>
+  <style>
+    :root {
+      --bg: #f7f8fa;
+      --card: #ffffff;
+      --text: #1c1e21;
+      --muted: #5f6672;
+      --accent: #007aff;
+      --accent-hover: #0062cc;
+      --border: #e5e7eb;
+      --code-bg: #f3f4f6;
+      --ok: #16a34a;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111315;
+        --card: #1a1d21;
+        --text: #f3f4f6;
+        --muted: #9ca3af;
+        --accent: #3b82f6;
+        --accent-hover: #2563eb;
+        --border: #2c3138;
+        --code-bg: #23272e;
+        --ok: #22c55e;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.6rem;
+      line-height: 1.3;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .lang-toggle {
+      display: inline-flex;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+    }
+    .lang-toggle button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-toggle button.active {
+      background: var(--accent);
+      color: #fff;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.15rem;
+    }
+    h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+    }
+    p { margin: 0 0 10px; }
+    ol, ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+    li { margin-bottom: 6px; }
+    .template-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .copy-btn {
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #fff;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .copy-btn:hover { background: var(--accent-hover); }
+    .copy-btn.copied {
+      background: var(--ok);
+      border-color: var(--ok);
+    }
+    pre {
+      margin: 0;
+      padding: 12px 14px;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px 9px;
+      margin-bottom: 10px;
+    }
+    .hidden { display: none; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1 id="page-title">RSS to AI: Feed Reader</h1>
+        <p class="subtitle" id="page-subtitle">Support Guide &amp; Ready-to-Copy Gemini Skill Templates</p>
+      </div>
+      <div class="lang-toggle" role="tablist" aria-label="Language">
+        <button id="btn-en" class="active" onclick="setLang('en')">English</button>
+        <button id="btn-ja" onclick="setLang('ja')">日本語</button>
+      </div>
+    </header>
+
+    <!-- ENGLISH -->
+    <main id="content-en">
+      <section class="card">
+        <h2>Quick Start</h2>
+        <ol>
+          <li>Install and sign in to the <strong>Gemini</strong> app on your iPhone.</li>
+          <li>Open Gemini and create a new <strong>Skill</strong> (or Gem / custom instruction) using one of the templates below.</li>
+          <li>In <strong>RSS to AI: Feed Reader</strong>, set your Skill trigger prefix (for example, <code>@rss-summary</code>) if you use one.</li>
+          <li>Tap an article to copy it and switch to Gemini. iOS will display a standard paste confirmation dialog—tap <strong>Allow Paste</strong> to send the article.</li>
+        </ol>
+      </section>
+
+      <section class="card">
+        <h2>Recommended Skill Templates</h2>
+
+        <div style="margin-bottom: 22px;">
+          <div class="template-header">
+            <h3>1. Clean &amp; Summarize (General News)</h3>
+            <button class="copy-btn" onclick="copyText('en-tpl-1', this)">Copy</button>
+          </div>
+          <span class="tag">Suggested prefix: @rss-summary</span>
+          <pre id="en-tpl-1">You are an editor who prepares clean, accurate digests of news and blog articles.
+
+Instructions:
+1. Remove web boilerplate, ads, navigation text, cookie notices, and unrelated promotions.
+2. Provide a concise 3-bullet executive summary capturing the core facts, numbers, and takeaways.
+3. Add a brief "Why It Matters" section (2–3 sentences) explaining the broader context.
+4. Keep the tone neutral and factual. Do not invent information not present in the source text.</pre>
+        </div>
+
+        <div style="margin-bottom: 22px;">
+          <div class="template-header">
+            <h3>2. Technical Breakdown &amp; Key Terms</h3>
+            <button class="copy-btn" onclick="copyText('en-tpl-2', this)">Copy</button>
+          </div>
+          <span class="tag">Suggested prefix: @rss-tech</span>
+          <pre id="en-tpl-2">You are a senior technical researcher analyzing engineering blogs and research articles.
+
+Instructions:
+1. Strip all boilerplate and promotional clutter.
+2. Summarize the main problem, approach, and key results in clear bullet points.
+3. List up to 5 important technical terms or concepts mentioned in the article with brief, plain-English explanations.
+4. Note any caveats, limitations, or unanswered questions mentioned by the author.</pre>
+        </div>
+
+        <div>
+          <div class="template-header">
+            <h3>3. Clean, Translate &amp; Summarize</h3>
+            <button class="copy-btn" onclick="copyText('en-tpl-3', this)">Copy</button>
+          </div>
+          <span class="tag">Suggested prefix: @rss-translate</span>
+          <pre id="en-tpl-3">You are a bilingual editor.
+
+Instructions:
+1. Remove menus, ads, subscription prompts, and unrelated web clutter from the input text.
+2. Translate the main article cleanly into natural English (or your preferred target language). If the article is already in that language, skip translation.
+3. End with a concise 3-sentence summary highlighting the key points.</pre>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>FAQ &amp; Troubleshooting</h2>
+        <ul>
+          <li><strong>Why does iOS ask to confirm pasting?</strong><br>This app passes article text to the Gemini app via the clipboard, so iOS displays its standard privacy prompt before another app reads it.</li>
+          <li><strong>Is the Full Version a subscription?</strong><br>No. The Free version supports up to 3 feeds with full Gemini handoff features. The Full Version is a single one-time purchase that unlocks unlimited feeds.</li>
+          <li><strong>Do I need an API key?</strong><br>No. All AI processing happens directly inside your own Gemini app.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Contact &amp; Links</h2>
+        <p>Support Email: <a href="mailto:contact@eitango-app.com">contact@eitango-app.com</a></p>
+        <p>Privacy Policy: <a href="./privacy.html">View Privacy Policy</a></p>
+      </section>
+    </main>
+
+    <!-- JAPANESE -->
+    <main id="content-ja" class="hidden">
+      <section class="card">
+        <h2>はじめに（使い方）</h2>
+        <ol>
+          <li>iPhoneに <strong>Gemini</strong> アプリをインストールし、ログインします。</li>
+          <li>以下のテンプレートをコピーして、Geminiアプリ側で <strong>Skill</strong> を作成します。</li>
+          <li>必要に応じて、<strong>AI連携RSSリーダー</strong> の設定で呼び出し用プレフィックス（例：<code>@rss-summary</code>）を登録します。</li>
+          <li>記事をタップすると本文がコピーされ、Geminiアプリへ切り替わります。iOSの仕様によりペースト確認ダイアログが表示されるので「ペーストを許可」をタップしてください。</li>
+        </ol>
+      </section>
+
+      <section class="card">
+        <h2>おすすめSkillテンプレート</h2>
+
+        <div style="margin-bottom: 22px;">
+          <div class="template-header">
+            <h3>1. ノイズ除去・翻訳・要約（定番）</h3>
+            <button class="copy-btn" onclick="copyText('ja-tpl-1', this)">コピー</button>
+          </div>
+          <span class="tag">プレフィックス例：@rss-summary</span>
+          <pre id="ja-tpl-1">あなたは経験豊富な編集者です。入力された記事テキストを以下の手順で整理してください。
+
+1. 広告、メニュー、購読案内、関連リンクなど本文と無関係なノイズを取り除く。
+2. 原文が外国語の場合は、自然な日本語に翻訳する（原文が日本語の場合は翻訳を省略する）。
+3. 記事の要点・重要な数値・結論を箇条書き3点で簡潔にまとめる。
+4. 原文にない推測や事実は付け加えず、中立的かつ正確なトーンで出力する。</pre>
+        </div>
+
+        <div style="margin-bottom: 22px;">
+          <div class="template-header">
+            <h3>2. 技術ブログ・専門記事の解説</h3>
+            <button class="copy-btn" onclick="copyText('ja-tpl-2', this)">コピー</button>
+          </div>
+          <span class="tag">プレフィックス例：@rss-tech</span>
+          <pre id="ja-tpl-2">あなたはシニアエンジニア兼テクニカルリサーチャーです。入力された記事を以下の構成で解説してください。
+
+1. ノイズを除いたうえで、「課題・手法・結果」の3点を箇条書きで要約する。
+2. 記事中に登場する重要な専門用語を最大5つ選び、初学者にも分かるように簡潔に解説する。
+3. 記事内で言及されている注意点や制約事項があれば最後にまとめる。</pre>
+        </div>
+
+        <div>
+          <div class="template-header">
+            <h3>3. 英語学習・重要表現ピックアップ</h3>
+            <button class="copy-btn" onclick="copyText('ja-tpl-3', this)">コピー</button>
+          </div>
+          <span class="tag">プレフィックス例：@rss-english</span>
+          <pre id="ja-tpl-3">あなたは英語講師兼編集者です。入力された英語記事を以下の手順で処理してください。
+
+1. 本文と無関係なノイズを除去し、記事全体の要点を日本語3文以内で要約する。
+2. 記事中から実用的な英単語・熟語・構文を5つ抽出する。
+3. 各項目について「意味」「発音記号（IPA）」「記事内の短い使用例」を提示する。</pre>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>よくある質問</h2>
+        <ul>
+          <li><strong>なぜペースト確認のダイアログが出るのですか？</strong><br>記事テキストをクリップボード経由でGeminiアプリへ受け渡すため、iOSのプライバシー仕様により確認が表示されます。</li>
+          <li><strong>フル版は月額課金ですか？</strong><br>いいえ。無料版で最大3フィードまでお試しいただけ、フル版は1回の買い切りでフィード登録数が無制限になります（サブスクではありません）。</li>
+          <li><strong>APIキーの設定は必要ですか？</strong><br>不要です。処理はお使いのGeminiアプリ側で完結します。</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>お問い合わせ・リンク</h2>
+        <p>サポートメール：<a href="mailto:contact@eitango-app.com">contact@eitango-app.com</a></p>
+        <p>プライバシーポリシー：<a href="./privacy.html">プライバシーポリシーを見る</a></p>
+      </section>
+    </main>
+
+    <footer>
+      <p id="footer-text">&copy; 2026 RSS to AI: Feed Reader</p>
+    </footer>
+  </div>
+
+  <script>
+    function setLang(lang) {
+      const en = document.getElementById('content-en');
+      const ja = document.getElementById('content-ja');
+      const btnEn = document.getElementById('btn-en');
+      const btnJa = document.getElementById('btn-ja');
+      const title = document.getElementById('page-title');
+      const subtitle = document.getElementById('page-subtitle');
+
+      if (lang === 'ja') {
+        en.classList.add('hidden');
+        ja.classList.remove('hidden');
+        btnEn.classList.remove('active');
+        btnJa.classList.add('active');
+        title.textContent = 'AI連携RSSリーダー';
+        subtitle.textContent = 'サポートガイド & おすすめGemini Skillテンプレート';
+        document.documentElement.lang = 'ja';
+      } else {
+        ja.classList.add('hidden');
+        en.classList.remove('hidden');
+        btnJa.classList.remove('active');
+        btnEn.classList.add('active');
+        title.textContent = 'RSS to AI: Feed Reader';
+        subtitle.textContent = 'Support Guide & Ready-to-Copy Gemini Skill Templates';
+        document.documentElement.lang = 'en';
+      }
+    }
+
+    function copyText(id, btn) {
+      const text = document.getElementById(id).textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.textContent;
+        const isJa = document.documentElement.lang === 'ja';
+        btn.textContent = isJa ? 'コピー済み' : 'Copied!';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = original;
+          btn.classList.remove('copied');
+        }, 1800);
+      });
+    }
+  </script>
+</body>
+</html>
